@@ -811,6 +811,8 @@ where this scenario will become clearer.
 For additional information regarding flags,
 see U.S. IOOS (2017) posted on the U.S. IOOS QARTOD website.
 
+<a id="test-1-gap-test"></a>
+
 **Test 1) Gap Test (Required)**
 
 Check for arrival of data.
@@ -834,6 +836,8 @@ Test Exception: None.
 Test specifications to be established locally by operator.
 
 Example: `TIM_INC = 1 hour`
+
+<a id="test-2-syntax-test"></a>
 
 **Test 2) Syntax Test (Required)**
 
@@ -863,6 +867,8 @@ Test specifications to be established locally by operator.
 
 Example: `NCHAR = 128`
 
+<a id="test-3-location-test"></a>
+
 **Test 3) Location Test (Required)**
 
 Check for reasonable geographic location.
@@ -885,6 +891,8 @@ Test specifications to be established locally by the operator.
 
 Example: Displacement DISP calculated between sequential position reports,
 `RANGEMAX = 20 km`
+
+<a id="test-4-gross-range-test"></a>
 
 **Test 4) Gross Range Test (Required)**
 
@@ -915,6 +923,8 @@ Examples:
     pH_USER_MAX = 7
     pH_USER_MIN = 9
 
+<a id="test-5-climatology-test"></a>
+
 **Test 5) Climatology Test (Strongly Recommended)**
 
 Test that data point falls within seasonal expectations.
@@ -938,6 +948,8 @@ Test specifications to be established locally by operator:
 A seasonal matrix of pHmax and pHmin values at all `TIM_TST` intervals.
 
 Examples: `pH_WINTER_MIN = 7.9`, `pH_WINTER_MAX = 8.1`
+
+<a id="test-6-spike-test"></a>
 
 **Test 6) Spike Test (Strongly Recommended)**
 
@@ -965,6 +977,8 @@ Test Exception: None.
 Test specifications to be established locally by operator.
 
 Examples: `THRSHLD_LOW = 0.1`, `THRSHLD_HIGH = 0.2`
+
+<a id="test-7-rate-of-change-test"></a>
 
 **Test 7 ) Rate of Change Test (Strongly Recommended)**
 
@@ -1003,6 +1017,8 @@ Test specifications to be established locally by operator.
 
 Example: `N_DEV = 3`, `TIM_DEV = 25`
 
+<a id="test-8-flat-line-test"></a>
+
 **Test 8) Flat Line Test (Strongly Recommended)**
 
 Invariate pH value.
@@ -1024,6 +1040,8 @@ Test Exception: None
 Test specifications to be established locally by operator.
 
 Examples: `REP_CNT_FAIL = 5`, `REP_CNT_SUSPECT = 3`
+
+<a id="test-9-multi-variate-test"></a>
 
 **Test 9) Multi-Variate Test (Suggested)**
 
@@ -1074,6 +1092,8 @@ and may be beyond the scope of this effort.
 Those reviewing this pH manual recognized the high value in full co-variance testing but also noted the challenges.
 Such testing is still a research project not yet ready for operational implementation.
 
+<a id="test-10-attenuated-signal-test"></a>
+
 **Test 10) Attenuated Signal Test (Suggested)**
 
 A test for inadequate variation of the time series.
@@ -1096,6 +1116,8 @@ over a selected time period (`TST_TIM`).
 
 **Examples:** `TST_TIM = 12 hours`, `MIN_VAR_WARN = 0.1`, `MIN_VAR_FAIL = 0.2`
 
+
+<a id="test-11-neighbor-test"></a>
 
 **Test 11) Neighbor Test (Suggested)**
 

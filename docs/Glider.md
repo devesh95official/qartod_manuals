@@ -335,6 +335,8 @@ to characterize the entire vertical profile.
 
 : Table 4. Comparison of U.S. IOOS Glider DAC, LAGER, GTSPP, Argo QC, and UWAPL tests. LAGER, GTSPP and Argo test numbers are matched to similar QARTOD tests.
 
+<a id="test-1-timing-gap-test"></a>
+
 **Test 1 - Timing/Gap Test (Required)**
 
 Check for arrival of data.
@@ -355,6 +357,8 @@ Test Exception: None.
 Test specifications to be established locally by the operator.
 
 Example: `TIM_INC` = 6 hours
+
+<a id="test-2-syntax-test"></a>
 
 **Test 2 - Syntax Test (Required)**
 
@@ -384,6 +388,8 @@ Test specifications: To be established locally by the operator.
 
 Examples: NCHAR = 128
 
+<a id="test-3-location-test"></a>
+
 **Test 3 - Location Test (Required)**
 
 Check for reasonable geographic location.
@@ -406,6 +412,8 @@ Test specifications: To be established locally by the operator.
 
 Examples: Displacement DISP calculated between sequential position reports, `RANGEMAX` = 20 km.
 
+<a id="test-4-gross-range-test"></a>
+
 **Test 4 - Gross Range Test (Required)**
 
 Data point exceeds sensor or operator-selected min/max. Applies to T, S, C and P (pressure).
@@ -427,6 +435,8 @@ Test specifications to be established locally by the operator.
 
 Examples: Operators to provide sensor and user min/max examples.
 
+<a id="test-5-pressure-test"></a>
+
 **Test 5 - Pressure Test (Required)**
 
 Check for monotonically ordered pressure record.
@@ -447,6 +457,8 @@ Test Exception: None.
 Test specifications: To be established locally by the operator.
 
 Examples: None.
+
+<a id="test-6-climatology-test"></a>
 
 **Test 6 - Climatology Test (Strongly Recommended)**
 
@@ -471,6 +483,8 @@ Test specifications: To be established locally by operator: a seasonal matrix of
 
 Examples: `T_SPRING_MIN` = 12 °C, `T_SPRING_MAX` = 18.0 °C
 
+<a id="test-7-spike-test"></a>
+
 **Test 7 - Spike Test (Strongly Recommended)**
 
 Data point n-1 exceeds a selected threshold relative to adjacent data points. Applies to T, S, C, and P.
@@ -494,6 +508,8 @@ Test Exception: None.
 Test specifications: To be established locally by the operator.
 
 Examples: `THRSHLD_LOW` = 0.02, `THRSHLD_HIGH` = 0.05
+
+<a id="test-8-rate-of-change-test"></a>
 
 **Test 8 - Rate of Change Test (Strongly Recommended)**
 
@@ -527,6 +543,8 @@ Test specifications: To be established locally by operator.
 
 Examples: `N_DEV` = 3, `ZRANGE_DEV` = 25 meters
 
+<a id="test-9-flat-line-test"></a>
+
 **Test 9 - Flat Line Test (Strongly Recommended)**
 
 Invariant value. Applies to T, S, C, and P.
@@ -551,6 +569,8 @@ Test Exception: None.
 Test specifications: To be established locally by the operator.
 
 Examples: `REP_CNT_FAIL` = 20, `REP_CNT_SUSPECT` = 10, `EPS` = 0.005°
+
+<a id="test-10-multi-variate-test"></a>
 
 **Test 10 - Multi-Variate Test (Suggested)**
 
@@ -594,6 +614,8 @@ and may be beyond the scope of this effort.
 The Glider DAC TS QC committee recognized the high value in full co-variance testing but also noted the challenges.
 Therefore full co-variance QC tests are still considered experimental.
 
+<a id="test-11-attenuated-signal-test"></a>
+
 **Test 11 - Attenuated Signal Test (Suggested)**
 
 A test for inadequate variation of the time series.
@@ -612,6 +634,8 @@ Test Exception: None.
 Test specifications: To be established locally by the operator.
 
 Examples: `TST_ZRANGE` = 50 meters; `MIN_VAR_WARN` = 0.05 °C; `MIN_VAR_FAIL` = 0.01 °C
+
+<a id="test-12-previous-profile-test"></a>
 
 **Test 12 - Previous Profile Test (Suggested)**
 
@@ -640,6 +664,8 @@ Test specifications: To be established locally by the operator. Profiles of acce
 
 Examples: 0-15 dbar, TDEV = 0.5 °C; 15-40 dbar, TDEV = 1.0 °C; 40-200 dbar, TDEV = 0.1 °C
 
+<a id="test-13-ts-curve-space-test"></a>
+
 **Test 13 - TS Curve/Space Test (Suggested)**
 
 Comparison to expected TS relationship. Applies to T, S.
@@ -661,6 +687,8 @@ Test Exception: The test will probably not be useful above the thermocline.
 Test specifications: To be established locally by the operator.
 
 Examples: At the Bermuda Atlantic Time Series site, for a temperature of 18 °C, practical salinity `Sfit` = 36.5, `S_fit_fail` = 0.05, `S_fit_warn` = 0.02
+
+<a id="test-14-density-inversion-test"></a>
 
 **Test 14 - Density Inversion Test (Suggested)**
 

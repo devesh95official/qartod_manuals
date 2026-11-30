@@ -571,6 +571,8 @@ Operators are strongly encouraged to share improved versions of all tests as the
 
 Each test checks to ensure that the sensor is working properly.
 
+<a id="test-1-battery-voltage"></a>
+
 **Battery Voltage (Test 1) - Strongly Recommended**
 
 Check for sufficient battery voltage.
@@ -590,6 +592,8 @@ Example 1: `MIN = 11.6` Vdc
 
 Example 2: Teledyne RDI, `MIN = 150` battery counts
 
+<a id="test-2-check-sum"></a>
+
 **Check Sum (Test 2) - Required**
 
 Check for data message integrity.
@@ -608,6 +612,8 @@ Test Exception: Test cannot be applied when no checksum or other message integri
 
 Example: `CKSUMXMT = FF4A`, `CKSUMCAL = FF4A`, flag = 1
 
+<a id="test-3-sensor-tilt"></a>
+
 **Sensor Tilt (Test 3) - Required**
 
 Check for unexpected tilt or change in tilt.
@@ -625,6 +631,8 @@ Test Exception: Test cannot be applied when no tilt value is provided in real-ti
 `TILTMAX` values provided by manufacturer.
 
 Example: `TILTMAX = 15°`, `TILTX = 3`, `TILY = 1`, flag = 1
+
+<a id="test-4-speed-of-sound"></a>
 
 **Speed of Sound (Test 4) - Required**
 
@@ -646,6 +654,8 @@ Example: `SSMIN = 1,475 m/s`, `SSMAX = 1,560 m/s`, `SSVAL = 1,528 m/s`, flag = 1
 #### 3.3.2 Signal Quality Tests
 
 Signal quality tests are applied to each beam of the sensor and to each depth level that is transmitted by the sensor.
+
+<a id="test-5-noise-floor"></a>
 
 **Noise Floor (Test 5) - Strongly Recommended**
 
@@ -672,6 +682,8 @@ Test specifications to be established locally by operator.
 
 Example: `COUNTMIN = 25` counts; `COUNTMAX = 30` counts (Nortek Aquadopp)
 
+<a id="test-6-signal-strength"></a>
+
 **Signal Strength (Test 6) - Required**
 
 Ensure that the signal strength is sufficient to produce good data.
@@ -691,6 +703,8 @@ Test specifications to be established by the manufacturer.
 
 Example: `SCMDBMIN = 25` counts (Nortek Aquadopp)
 
+<a id="test-7-signal-to-noise"></a>
+
 **Signal-to-Noise (Test 7) - Strongly Recommended**
 
 Test that the signal-to-noise ratio is sufficient.
@@ -707,6 +721,8 @@ Test Exception: Test does not apply unless the particular property is actually i
 Test specifications to be established locally by operator.
 
 Example: Operators to provide examples as procedures are implemented.
+
+<a id="test-8-correlation-magnitude"></a>
 
 **Correlation Magnitude (Test 8) - Strongly Recommended**
 
@@ -730,6 +746,8 @@ Test Exception: This test is primarily for the Teledyne RDI ADCP sensors.
 Test specifications to be established by the manufacturer.
 
 Example: Correlation Magnitude (in counts) ≥3 beams need to pass test `CMAGMIN = 65`, `CMAGMAX = 140`.
+
+<a id="test-9-percent-good"></a>
 
 **Percent Good (Test 9) - Strongly Recommended**
 
@@ -761,6 +779,8 @@ Example: Percent good for Teledyne RDI ADCPs, `fail = PG1 + PG4 < 25` and `suspe
 
 These tests check the validity of the current velocity (speed and direction) measurements.
 
+<a id="test-10-current-speed"></a>
+
 **Current Speed (Test 10) - Required**
 
 Ensure that the current speed is reasonable.
@@ -784,6 +804,8 @@ Test specifications to be established locally by operator.
 
 Example: `SPDMAX = 250 cm/s`
 
+<a id="test-11-current-direction"></a>
+
 **Current Direction (Test 11) - Required**
 
 Ensure that the current direction is reasonable.
@@ -805,6 +827,8 @@ Test Exception: None. Applies to all current measurements.
 Test specifications may be adjusted locally depending on their application of 0.00 and 360.00 values.
 
 Examples: None needed.
+
+<a id="test-12-horizontal-velocity"></a>
 
 **Horizontal Velocity (Test 12) - Required**
 
@@ -829,6 +853,8 @@ Test specifications to be established locally by operator.
 
 Example: Operators to provide examples as procedures are implemented.
 
+<a id="test-13-vertical-velocity"></a>
+
 **Vertical Velocity (Test 13) - Strongly Recommended**
 
 Ensure that vertical velocities are valid measurements.
@@ -850,6 +876,8 @@ may be set and inserted for the `(0.01*CSPD(j))` value.
 Test specifications may be established locally by operator.
 
 Example: `VELMAX = 0.15 m/s`
+
+<a id="test-14-error-velocity"></a>
 
 **Error Velocity (Test 14) - Strongly Recommended**
 
@@ -877,6 +905,8 @@ Test specifications to be established by the manufacturer.
 
 Example: `EVMAX = 20`, `EVMIN = 15`
 
+<a id="test-15-u-v-rate-of-change"></a>
+
 **u, v Rate of Change (Test 15) - Strongly Recommended**
 
 Test that velocity/direction change is below an acceptable threshold.
@@ -898,6 +928,8 @@ by a ship anchor strike.
 Test Exception: None.
 
 Example: `RC_VEL_FAIL = 100 cm/s`, `RC_VEL_SUSPECT = 50 cm/s`
+
+<a id="test-16-u-v-spike"></a>
 
 **u, v Spike (Test 16) - Strongly Recommended**
 
@@ -934,6 +966,8 @@ Test Exception: None.
 
 Example: `uv_SPIKE_FAIL = 100 cm/s`, `uv_SPIKE_SUSPECT = 50 cm/s`
 
+<a id="test-17-flat-line"></a>
+
 **Flat Line (Test 17) - Required**
 
 This test checks for observations that do not change with time,
@@ -966,6 +1000,8 @@ Examples: `REP_CNT_FAIL = 5`, `REP_CNT_SUSPECT = 3`
 These tests use the entire beam length or current profile to check a variety of conditions.
 They do not apply to a single-point acoustic Doppler current meter.
 
+<a id="test-18-echo-intensity"></a>
+
 **Echo Intensity (Test 18) - Required**
 
 Check for echo intensities that may indicate interactions with the surface,
@@ -997,6 +1033,8 @@ Test specifications to be established locally by the operator.
 
 Example: `MAXEICNT = 30 counts`, `NUMBEAM = 4`, `BADBEAM = 1`, `D = 3`
 
+<a id="test-19-echo-intensity-drop-off"></a>
+
 **Echo Intensity Drop-off (Test 19) - Strongly Recommended**
 
 Test of echo intensity with distance from the transmitter.
@@ -1022,6 +1060,8 @@ Test Exception: None.
 Test specifications to be established locally by the operator.
 
 Examples: `MINEICNT = 20` counts, `NUMBEAM = 4`, `BADBEAM = 1`, `D = 3`
+
+<a id="test-20-current-gradient"></a>
 
 **Current Gradient (Test 20) - Strongly Recommended**
 

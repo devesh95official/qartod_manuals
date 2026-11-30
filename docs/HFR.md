@@ -464,6 +464,8 @@ or in development.
 These tests are presently, or likely would be,
 conducted using algorithms embedded in the data acquisition software.
 
+<a id="test-101-signal-to-noise-ratio-snr-for-each-antenna"></a>
+
 **Test 101 – Signal-to-Noise Ratio (SNR) for Each Antenna (Required)**
 
 Ensures that measured signal is sufficiently above a noise level.
@@ -482,6 +484,8 @@ Test specifications to be established by operator.
 
 Example: `SNRMIN=6.0` (dB) (default) (6.0 to 9.0 dB CODAR-recommended).
 
+<a id="test-102-cross-spectra-covariance-matrix-eigenvalues"></a>
+
 **Test 102 – Cross Spectra Covariance Matrix Eigenvalues (Suggested)**
 
 Test is part of the direction-of-arrival (DOA) decision process about whether to select single or dual angle for radial velocity value.
@@ -498,6 +502,8 @@ Two larger eigenvalues favor dual-angle.
 Test Exception: Does not apply to systems using BF.
 
 Test specifications to be established by operator. For SeaSonde systems, these thresholds are part of preference settings in the Header.txt file under MUSIC parameters.
+
+<a id="test-103-direction-of-arrival-doa-metrics-magnitude"></a>
 
 **Test 103 - Direction of Arrival (DOA) Metrics (magnitude)`*` (Suggested)**
 
@@ -517,6 +523,8 @@ Test Exception: Does not apply to systems using BF.
 Test specifications to be established by operator.
 
 Example: PPMIN = 5.0 (dB)
+
+<a id="test-104-doa-function-widths-3-db"></a>
 
 **Test 104 – DOA Function Widths (3 dB)`*` (Suggested)**
 
@@ -541,6 +549,8 @@ Test Exception: Does not apply to systems using BF.
 Test specifications to be established by operator.
 
 Example: PWMAX = 50 degrees
+
+<a id="test-105-positive-definiteness-of-2x2-signal-matrix"></a>
 
 **Test 105 - Positive Definiteness of 2x2 Signal Matrix`*` (Suggested)**
 
@@ -570,6 +580,8 @@ depending on conditions.
 #### 3.4.2 Radial Tests
 
 This set of tests is conducted during the development of the radial velocities, or upon the resultant radial velocities. These tests may be carried out at the local, regional and/or national network levels.
+
+<a id="test-201-syntax"></a>
 
 **Test 201 – Syntax (Required)**
 
@@ -609,6 +621,8 @@ For example, the national network performs the following suite of tests:
     - Antenna pattern type (measured or idealized)
     - Time zone (only Coordinated Universal Time or Greenwich Mean Time accepted)
 
+<a id="test-202-max-threshold"></a>
+
 **Test 202 - Max Threshold (Required)**
 
 Ensures that a radial current speed is not unrealistically high.
@@ -628,6 +642,8 @@ The maximum total speed threshold is 1 m/s for the West Coast of the United Stat
 The threshold must vary by region.
 For example, the presence of the Gulf Stream dictates the higher threshold on the East Coast.
 
+<a id="test-203-valid-location"></a>
+
 **Test 203 – Valid Location (Required)**
 
 Removes radial vectors placed over land or in other unmeasurable areas.
@@ -643,6 +659,8 @@ Radial vector coordinates are checked against a reference file containing inform
 Test Exception: None.
 
 Test specifications to be established by operator. For CODAR systems, the reference file is called AngSeg_XXXX.txt, where XXXX is the four-letter site code of the station and is located in the “RadialConfigs” folder. These vectors receive a code of +128 in the flag column of the radial text file. BF systems use pre-set grid locations for radials. For WERA systems, this information can be found in the params.cfg file in parameter WATT_NAME.
+
+<a id="test-204-radial-count"></a>
 
 **Test 204 – Radial Count`*` (Suggested)**
 
@@ -670,6 +688,8 @@ However,
 this threshold does not work for all stations.
 A custom value for a site might be found by following the same procedure for the individual station.
 
+<a id="test-205-spatial-median-filter"></a>
+
 **Test 205 – Spatial Median Filter (Suggested)**
 
 Reduces outlier velocities in radials.
@@ -694,6 +714,8 @@ Test Exception: None.
 
 Test specifications to be established by operator. If the feature is turned on, the default values are: RCLim = 2.1 steps, AngLim = 10 degrees, CurLim = 30 cm/s.
 
+<a id="test-206-temporal-gradient"></a>
+
 **Test 206 – Temporal Gradient (Suggested)**
 
 Checks for satisfactory temporal rate of change of radial components.
@@ -710,6 +732,8 @@ Test Exception: None.
 
 Test specifications to be established by operator. Example: GRADIENT_TEMP_FAIL = 54 cm/s * hr, GRADIENT_TEMP_WARN = 36 cm/s * hr
 
+<a id="test-207-average-radial-bearing"></a>
+
 **Test 207 – Average Radial Bearing`*` (Suggested)**
 
 Check that the average radial bearing remains relatively constant (Roarty et al. 2012).
@@ -725,6 +749,8 @@ It is expected that the average of all radial velocity bearings AVG_RAD_BEAR obt
 Test Exception: Test becomes less useful as the observation azimuth increases, cannot be used for omnidirectional sites, and does not apply to BF systems.
 
 Test specifications to be established by operator. Examples: RAD_BEAR_DIF_FAIL =30°, RAD_BEAR DIF_WARN = 15°.
+
+<a id="test-208-baseline-and-synthetic-radial-test"></a>
 
 **Test 208 – Baseline and Synthetic Radial Test (Suggested)**
 
@@ -744,6 +770,8 @@ Test Exception: Test cannot be conducted unless sites provide sufficient radial 
 
 Test specifications to be established by operator. Example: ΔRFail = 25 cm/s, ΔRSuspect = 15 cm/s
 
+<a id="test-209-radial-stuck-value-test"></a>
+
 **Test 209 – Radial Stuck Value Test (Suggested)**
 
 Tests for repeating values in radial time series at a location.
@@ -760,6 +788,8 @@ those velocities (excluding first occurrence of the repeating velocity in the ev
 Test Exception: Cannot be applied if there are less than N successive measurements at the location.
 
 Test specifications to be established by operator. Example: N = 3, R = 0.01
+
+<a id="test-210-phases"></a>
 
 **Test 210 -- Phases (In development)**
 
@@ -789,6 +819,8 @@ This set of tests is conducted during the development of the total velocities.
 These tests may be carried out at the local,
 regional and/or national network levels.
 
+<a id="test-301-data-density-threshold"></a>
+
 **Test 301 - Data Density Threshold`*` (Required)**
 
 Tests that a sufficient number of radial velocities exist to compute a total velocity vector.
@@ -806,6 +838,8 @@ Test Exception: Does not apply to BF systems.
 Test specifications to be established by operator. Recommend RV_MIN = 3
 
 In CODAR software, this is set in line 1 of the AnalysisOptions.txt configuration file; the default value is 2.
+
+<a id="test-302-gdop-threshold"></a>
 
 **Test 302 - GDOP Threshold (Required)**
 
@@ -835,6 +869,8 @@ so we suggest examining statistics of regional GDOP and to determine appropriate
 The HFRprogs Toolbox includes several implementations of GDOP, some of which are more conservative than others,
 but generally the differences are minimal.
 
+<a id="test-303-max-speed-threshold"></a>
+
 **Test 303 - Max Speed Threshold (Required)**
 
 ||Ensures that a total current speed is not unrealistically high.||
@@ -853,6 +889,8 @@ Test specifications to be established by operator.
 The maximum total speed threshold is 1 m/s for the West Coast of the United States and 3 m/s for the East/Gulf Coast domain.
 The threshold must vary by region and is in general related to the inverse function of the radials.
 For example, the presence of the Gulf Stream dictates the higher threshold on the East Coast.
+
+<a id="test-304-spatial-median-comparison"></a>
 
 **Test 304 – Spatial Median Comparison (Suggested)**
 
@@ -878,6 +916,8 @@ Test Exception: None.
 
 Test specifications to be established by operator. TCLim and TCurLim will be set by the operator and will depend on environmental conditions.
 
+<a id="test-305-valid-location"></a>
+
 **Test 305 – Valid Location (Suggested)**
 
 Removes total vectors placed over land or in other unmeasurable areas.
@@ -893,6 +933,8 @@ Total vector coordinates are checked against a reference (land mask) file contai
 Test Exception: If the totals grid file only contains valid locations, this test is not necessary.
 
 Test specifications to be established by operator.
+
+<a id="test-306-u-component-uncertainty"></a>
 
 **Test 306 - U Component Uncertainty (Required)**
 
@@ -916,6 +958,8 @@ UERR must be less than a maximum allowed value of UERR_MAX to pass and less than
 Test Exception: Not needed if using Test 302 GDOP threshold.
 
 Test specifications to be established by operator.
+
+<a id="test-307-v-component-uncertainty"></a>
 
 **Test 307 - V Component Uncertainty (Required)**
 
